@@ -41,10 +41,19 @@ export function registerImportCommand(worlds: Command, program: Command) {
       "-t, --type <contentType>",
       "Content type (default: from the file extension, e.g. .ttl -> text/turtle; otherwise text/plain)",
     )
+    .option(
+      "-s, --source <label>",
+      "Where the data came from; kept with each new fact when the world records provenance",
+    )
     .action(
       async (
         worldId: string,
-        cmdOpts: { file?: string; data?: string; type?: string },
+        cmdOpts: {
+          file?: string;
+          data?: string;
+          type?: string;
+          source?: string;
+        },
       ) => {
         const opts = program.opts<GlobalOptions>();
 
@@ -65,6 +74,7 @@ export function registerImportCommand(worlds: Command, program: Command) {
             {
               contentType: importContentType(cmdOpts.type, cmdOpts.file),
               data: content,
+              source: cmdOpts.source,
             },
             opts,
           );
