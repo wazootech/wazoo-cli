@@ -22,7 +22,7 @@ export function configureClient(options: GlobalOptions) {
 
 export async function fetchWorldsData(
   endpointPath: string,
-  method: "GET" | "POST",
+  method: "GET" | "POST" | "PATCH",
   body?: unknown,
   options?: GlobalOptions,
 ) {

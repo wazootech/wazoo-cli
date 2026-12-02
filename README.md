@@ -27,6 +27,13 @@ wazoo worlds create --name "Project Context"
 export WORLD_ID="<id from the response>"
 wazoo worlds get "$WORLD_ID"
 
+# Record who writes each fact, then look up one subject.
+# These call the world directly, so they need a world token (wzw_...).
+export WORLD_TOKEN="wzw_..."
+wazoo worlds update "$WORLD_ID" --provenance on --token "$WORLD_TOKEN"
+wazoo worlds import "$WORLD_ID" --file cars.ttl --source crm-sync --token "$WORLD_TOKEN"
+wazoo worlds provenance "$WORLD_ID" --subject urn:car --token "$WORLD_TOKEN"
+
 # View current usage & limits
 wazoo usage --json
 ```
