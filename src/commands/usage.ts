@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { getWorldUsage } from "@wazoo/client";
+import { getWorldUsage } from "@wazootech/client";
 import {
   configureClient,
   errorMessage,
