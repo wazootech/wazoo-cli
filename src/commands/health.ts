@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import { getHealth } from "@wazootech/client";
+import { apiData } from "../api-result.js";
 import {
   configureClient,
   errorMessage,
@@ -17,7 +18,7 @@ export function registerHealthCommand(program: Command) {
 
       try {
         const response = await getHealth();
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Health check failed:", errorMessage(err));
         process.exit(1);

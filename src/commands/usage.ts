@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import { getWorldUsage } from "@wazootech/client";
+import { apiData } from "../api-result.js";
 import {
   configureClient,
   errorMessage,
@@ -17,7 +18,7 @@ export function registerUsageCommand(program: Command) {
 
       try {
         const response = await getWorldUsage({ path: { worldId } });
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to fetch usage:", errorMessage(err));
         process.exit(1);

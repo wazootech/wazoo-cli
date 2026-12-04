@@ -27,3 +27,4 @@ jobs:
             exit 1
           fi
       - run: pnpm run build
+      - run: pnpm run test

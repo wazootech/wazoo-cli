@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import { listPlatformTokens, createPlatformToken } from "@wazootech/client";
+import { apiData } from "../api-result.js";
 import {
   configureClient,
   errorMessage,
@@ -21,7 +22,7 @@ export function registerTokensCommand(program: Command) {
 
       try {
         const response = await listPlatformTokens();
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to list tokens:", errorMessage(err));
         process.exit(1);
@@ -40,7 +41,7 @@ export function registerTokensCommand(program: Command) {
         const response = await createPlatformToken({
           body: { name: cmdOpts.name },
         });
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to create token:", errorMessage(err));
         process.exit(1);

@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import { listWorlds, createWorld, getWorld } from "@wazootech/client";
+import { apiData } from "../api-result.js";
 import {
   configureClient,
   errorMessage,
@@ -29,7 +30,7 @@ export function registerWorldsCommand(program: Command) {
 
       try {
         const response = await listWorlds();
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to list worlds:", errorMessage(err));
         process.exit(1);
@@ -45,7 +46,7 @@ export function registerWorldsCommand(program: Command) {
 
       try {
         const response = await getWorld({ path: { worldId } });
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error(`Failed to get world '${worldId}':`, errorMessage(err));
         process.exit(1);
@@ -66,7 +67,7 @@ export function registerWorldsCommand(program: Command) {
             displayName: cmdOpts.name,
           },
         });
-        formatOutput(response.data ?? response, opts.json);
+        formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to create world:", errorMessage(err));
         process.exit(1);
