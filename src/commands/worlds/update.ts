@@ -6,6 +6,11 @@ import {
   GlobalOptions,
 } from "../../client.js";
 
+type Switch = "on" | "off";
+
+/** A setting that isn't given stays undefined, and so is left out of the request. */
+const isOn = (state: Switch | undefined) => state && state === "on";
+
 export function registerUpdateCommand(worlds: Command, program: Command) {
   worlds
     .command("update <worldId>")
@@ -14,27 +19,44 @@ export function registerUpdateCommand(worlds: Command, program: Command) {
       new Option(
         "--provenance <state>",
         "Record who writes each fact and when; facts written while it is off never get records",
-      )
-        .choices(["on", "off"])
-        .makeOptionMandatory(),
+      ).choices(["on", "off"]),
     )
-    .action(async (worldId: string, cmdOpts: { provenance: "on" | "off" }) => {
-      const opts = program.opts<GlobalOptions>();
+    .addOption(
+      new Option(
+        "--shacl <state>",
+        "Refuse writes that break the world's SHACL shapes; on unless you turn it off",
+      ).choices(["on", "off"]),
+    )
+    .action(
+      async (
+        worldId: string,
+        cmdOpts: { provenance?: Switch; shacl?: Switch },
+      ) => {
+        const opts = program.opts<GlobalOptions>();
 
-      try {
-        const result = await fetchWorldsData(
-          `/worlds/${encodeURIComponent(worldId)}`,
-          "PATCH",
-          { provenance: cmdOpts.provenance === "on" },
-          opts,
-        );
-        formatOutput(result, opts.json);
-      } catch (err) {
-        console.error(
-          `Failed to update world '${worldId}':`,
-          errorMessage(err),
-        );
-        process.exit(1);
-      }
-    });
+        if (!cmdOpts.provenance && !cmdOpts.shacl) {
+          console.error("Error: Please provide --provenance or --shacl");
+          process.exit(1);
+        }
+
+        try {
+          const result = await fetchWorldsData(
+            `/worlds/${encodeURIComponent(worldId)}`,
+            "PATCH",
+            {
+              provenance: isOn(cmdOpts.provenance),
+              shacl: isOn(cmdOpts.shacl),
+            },
+            opts,
+          );
+          formatOutput(result, opts.json);
+        } catch (err) {
+          console.error(
+            `Failed to update world '${worldId}':`,
+            errorMessage(err),
+          );
+          process.exit(1);
+        }
+      },
+    );
 }
