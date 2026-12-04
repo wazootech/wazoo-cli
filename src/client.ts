@@ -1,4 +1,5 @@
 import { client } from "@wazoo/client";
+import { describeViolations } from "./shacl-violations.js";
 
 export interface GlobalOptions {
   apiUrl?: string;
@@ -45,6 +46,10 @@ export async function fetchWorldsData(
 
   if (!response.ok) {
     const errorText = await response.text();
+    const violations = options?.json
+      ? undefined
+      : describeViolations(errorText);
+    if (violations) throw new Error(violations);
     throw new Error(
       `Worlds API request failed [${response.status}]: ${errorText}`,
     );
