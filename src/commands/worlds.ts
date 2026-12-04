@@ -12,6 +12,7 @@ import { registerSearchCommand } from "./worlds/search.js";
 import { registerSparqlCommand } from "./worlds/sparql.js";
 import { registerExportCommand } from "./worlds/export.js";
 import { registerProvenanceCommand } from "./worlds/provenance.js";
+import { registerTopCommand } from "./worlds/top.js";
 import { registerUpdateCommand } from "./worlds/update.js";
 
 export { importContentType } from "./worlds/import.js";
@@ -80,4 +81,5 @@ export function registerWorldsCommand(program: Command) {
   registerExportCommand(worlds, program);
   registerUpdateCommand(worlds, program);
   registerProvenanceCommand(worlds, program);
+  registerTopCommand(worlds, program);
 }
