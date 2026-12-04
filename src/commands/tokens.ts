@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { listPlatformTokens, createPlatformToken } from "@wazoo/client";
+import { listPlatformTokens, createPlatformToken } from "@wazootech/client";
 import {
   configureClient,
   errorMessage,

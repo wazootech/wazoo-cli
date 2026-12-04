@@ -166,9 +166,9 @@ importers:
 
   .:
     dependencies:
-      '@wazoo/client':
-        specifier: npm:@jsr/wazoo__client@^0.7.0
-        version: '@jsr/wazoo__client@0.7.0'
+      '@wazootech/client':
+        specifier: ^0.7.2
+        version: 0.7.2
       cfonts:
         specifier: ^3.3.1
         version: 3.3.1
@@ -255,9 +255,6 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@jsr/wazoo__client@0.7.0':
-    resolution: {integrity: sha512-H9yj8tvFY7jCuwJ+9WHYe//4MrmQZ6mbqObj7xPdyNbwq4SNxyb1pM3kDsU4RbPcXGMcvD4tL3ZjT09DSZ23Qw==, tarball: https://npm.jsr.io/~/11/@jsr/wazoo__client/0.7.0.tgz}
-
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
@@ -325,6 +322,10 @@ packages:
   '@typescript-eslint/visitor-keys@8.66.0':
     resolution: {integrity: sha512-dkKR8q+lKciskj1Y3vthHktl+3cMLWGyVUP23bRiPZ5O9BRT++4EqDDV+TVeIKBL1VXVEqrJlz8MYbcnvJcAlg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@wazootech/client@0.7.2':
+    resolution: {integrity: sha512-Dt1P9flNIqqQLiSJzYm9MleJ1YDgy6Sy61omD3kPDiXFDXdrIlXQGmKZ7f9TshA2tmDvwHnGLUxNtlmVcsKlpg==}
+    engines: {node: '>=22'}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -784,8 +785,6 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@jsr/wazoo__client@0.7.0': {}
-
   '@types/estree@1.0.9': {}
 
   '@types/json-schema@7.0.15': {}
@@ -884,6 +883,8 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.66.0
       eslint-visitor-keys: 5.0.1
+
+  '@wazootech/client@0.7.2': {}
 
   acorn-jsx@5.3.2(acorn@8.18.0):
     dependencies:

@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { getHealth } from "@wazoo/client";
+import { getHealth } from "@wazootech/client";
 import {
   configureClient,
   errorMessage,

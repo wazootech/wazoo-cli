@@ -1,4 +1,4 @@
-import { client } from "@wazoo/client";
+import { client } from "@wazootech/client";
 import { describeViolations } from "./shacl-violations.js";
 
 export interface GlobalOptions {

@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { listWorlds, createWorld, getWorld } from "@wazoo/client";
+import { listWorlds, createWorld, getWorld } from "@wazootech/client";
 import {
   configureClient,
   errorMessage,
