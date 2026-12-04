@@ -49,6 +49,25 @@ wazoo worlds update "$WORLD_ID" --shacl off --token "$WORLD_TOKEN"  # store writ
 wazoo usage "$WORLD_ID" --json
 ```
 
+## Watch your worlds
+
+`wazoo worlds top` shows all your worlds in a table that refreshes until you press `q` or Ctrl+C. It only reads.
+
+```bash
+wazoo worlds top                              # refresh 10 seconds after the last one ended
+wazoo worlds top --interval 30 --sort updated # sort by quota (default), updated or name
+wazoo worlds top --once                       # print the table and exit
+wazoo worlds top --once --json                # the same as JSON, for scripts
+```
+
+Output that is not a terminal, such as a pipe, is always JSON. Each world has the same keys every time, and `null` means unknown.
+
+- **Quota and last activity** come from recorded usage. The platform doesn't record usage by itself yet, so expect `unknown` in both columns for now. Unknown doesn't mean zero or idle.
+- **Details changed** (`updateTime`) is when the world was created, renamed, moved, suspended, resumed, deleted or restored, or its subscription was cancelled. Writing data doesn't change it, and neither does `wazoo worlds update`.
+- **`failed`** means that the usage request for that world failed. The other rows still work, and the exit code is still 0. In JSON, `usageError` has the reason.
+
+A token needs the `worlds.read` and `usage.read` scopes. Each refresh makes one request for the list and one per world, at most 5 at a time, and the shortest interval is 5 seconds.
+
 ## Global Flags
 
 - `--api-url <url>`: Override the default API URL (`https://api.wazoo.dev` or `WAZOO_API_URL`).
