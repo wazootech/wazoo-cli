@@ -1,4 +1,5 @@
 import { client } from "@wazootech/client";
+import { fetchRetryingServerBusy } from "./retry.js";
 import { describeViolations } from "./shacl-violations.js";
 
 export interface GlobalOptions {
@@ -38,7 +39,7 @@ export async function fetchWorldsData(
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(url, {
+  const response = await fetchRetryingServerBusy(url, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
