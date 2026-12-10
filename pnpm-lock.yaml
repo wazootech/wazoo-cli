@@ -168,7 +168,7 @@ importers:
     dependencies:
       '@wazootech/client':
         specifier: ^0.7.2
-        version: 0.7.2
+        version: 0.7.3
       cfonts:
         specifier: ^3.3.1
         version: 3.3.1
@@ -323,8 +323,8 @@ packages:
     resolution: {integrity: sha512-dkKR8q+lKciskj1Y3vthHktl+3cMLWGyVUP23bRiPZ5O9BRT++4EqDDV+TVeIKBL1VXVEqrJlz8MYbcnvJcAlg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@wazootech/client@0.7.2':
-    resolution: {integrity: sha512-Dt1P9flNIqqQLiSJzYm9MleJ1YDgy6Sy61omD3kPDiXFDXdrIlXQGmKZ7f9TshA2tmDvwHnGLUxNtlmVcsKlpg==}
+  '@wazootech/client@0.7.3':
+    resolution: {integrity: sha512-wV/krHbHKDGsv7XKMAFZF7MzmdCcN9JJjo8iCpPloTgBt8D58ofU+ybtF+b6DG7xh4Rs5+RX1MxI2g81xsUKAg==}
     engines: {node: '>=22'}
 
   acorn-jsx@5.3.2:
@@ -884,7 +884,7 @@ snapshots:
       '@typescript-eslint/types': 8.66.0
       eslint-visitor-keys: 5.0.1
 
-  '@wazootech/client@0.7.2': {}
+  '@wazootech/client@0.7.3': {}
 
   acorn-jsx@5.3.2(acorn@8.18.0):
     dependencies:
