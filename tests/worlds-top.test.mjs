@@ -50,7 +50,14 @@ function start(args, { tty = false, rows = 24 } = {}) {
     process.execPath,
     [
       ...(tty ? ["--import", terminal] : []),
-      ...[bin, "--api-url", url, "--token", "t", "worlds", "top", ...args],
+      bin,
+      "--api-url",
+      url,
+      "--token",
+      "t",
+      "worlds",
+      "top",
+      ...args,
     ],
     { env: { ...process.env, FAKE_ROWS: String(rows) } },
   );
