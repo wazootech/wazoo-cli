@@ -1,0 +1,125 @@
+name: Publish
+
+# A push to main that does not change package.json's version is routine (docs,
+# CI, refactors) and publishes nothing. A new version goes to npm with trusted
+# publishing: npm accepts this workflow file, by name, in this repository, so
+# there is no token. Don't rename this file.
+on:
+  push:
+    branches: [main]
+
+# One release at a time, so two merges close together can't publish out of order.
+concurrency:
+  group: publish
+
+permissions:
+  contents: read
+
+# `bash` here also means pipefail, so a failed `npm pack` stops its step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    if: github.repository == 'wazootech/wazoo-cli'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm signs in with this job's identity (trusted publishing). No token.
+      id-token: write
+    outputs:
+      name: ${{ steps.pack.outputs.name }}
+      published: ${{ steps.publish.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Trusted publishing needs npm 11.5.1 or newer; Node.js 26 ships npm 11.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm run test
+      # Pack once, so the file that is checked is the file that is published.
+      - name: Pack
+        id: pack
+        run: |
+          file=$(npm pack --silent --ignore-scripts | tail -1)
+          test -f "$file"
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          {
+            echo "file=$PWD/$file"
+            echo "name=$name"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+      - name: Check the packed file
+        env:
+          FILE: ${{ steps.pack.outputs.file }}
+        run: |
+          if tar -xOzf "$FILE" package/package.json | grep -n '"workspace:'; then
+            echo "::error::The packed package.json has a workspace: dependency."
+            exit 1
+          fi
+          dir=$(mktemp -d)
+          cd "$dir"
+          echo '{"name":"check","private":true}' > package.json
+          npm install --no-audit --no-fund "$FILE"
+          npx --no-install wazoo --version
+          npx --no-install wazoo --help
+      # Ask the registry rather than trusting the tree, and stop on any answer
+      # other than yes or no.
+      - name: Check whether this version is already on npm
+        id: guard
+        env:
+          NAME: ${{ steps.pack.outputs.name }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          url="https://registry.npmjs.org/$NAME/$VERSION"
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 "$url")
+          case "$status" in
+            200) echo "::notice::$NAME@$VERSION is already on npm; nothing to publish. Change the version in package.json to release." ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm answered $status for $url"; exit 1 ;;
+          esac
+      # A prerelease goes to the `next` tag, so a plain install never gets it.
+      # Without --tag, npm refuses to point `latest` at an older version.
+      - name: Publish
+        id: publish
+        if: steps.guard.outputs.publish == 'true'
+        env:
+          FILE: ${{ steps.pack.outputs.file }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          case "$VERSION" in
+            *-*) npm publish "$FILE" --access public --tag next ;;
+            *) npm publish "$FILE" --access public ;;
+          esac
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  # A job of its own, so "Re-run failed jobs" repeats the check. Within the job
+  # above, a second run would find the version on npm and skip it.
+  verify:
+    needs: publish
+    if: needs.publish.outputs.published != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      # A new version can take a few minutes to reach every registry cache.
+      - name: Run the published version from npm
+        env:
+          PACKAGE: ${{ needs.publish.outputs.name }}@${{ needs.publish.outputs.published }}
+        run: |
+          cd "$(mktemp -d)"
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if npx --yes "$PACKAGE" --version; then exit 0; fi
+            echo "Attempt $attempt failed; trying again in 30 seconds."
+            sleep 30
+          done
+          echo "::error::$PACKAGE was published, but it does not install and run from npm."
+          exit 1
