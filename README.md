@@ -70,7 +70,7 @@ A token needs the `worlds.read` and `usage.read` scopes. Each refresh makes one 
 
 ## Global Flags
 
-- `--api-url <url>`: Override the default API URL (`https://api.wazoo.dev` or `WAZOO_API_URL`).
+- `--api-url <url>`: Override the default API URL (`https://api.wazoo.dev` or `WAZOO_API_URL`). It covers `health`, `tokens`, `usage`, and `worlds list`, `get`, `create` and `top`. The other `worlds` commands call the world directly at `https://data.wazoo.dev`; set `WORLDS_API_URL` to change that.
 - `--token <token>`: Set API auth token (or set `WAZOO_API_TOKEN` / `WORLDS_TOKEN` environment variable).
 - `--json`: Format command output as structured JSON.
 

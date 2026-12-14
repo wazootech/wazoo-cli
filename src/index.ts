@@ -1,9 +1,15 @@
+import { createRequire } from "node:module";
 import { Command } from "commander";
 import { renderBanner } from "./banner.js";
 import { registerHealthCommand } from "./commands/health.js";
 import { registerWorldsCommand } from "./commands/worlds.js";
 import { registerTokensCommand } from "./commands/tokens.js";
 import { registerUsageCommand } from "./commands/usage.js";
+
+// dist/index.js sits one level below package.json, in the repo and when installed.
+const { version } = createRequire(import.meta.url)("../package.json") as {
+  version: string;
+};
 
 const program = new Command();
 
@@ -12,7 +18,7 @@ program
   .description(
     "Official CLI for Wazoo Platform - Neuro-symbolic infrastructure for AI agents",
   )
-  .version("0.1.0")
+  .version(version)
   .option("--api-url <url>", "Wazoo API base URL (overrides WAZOO_API_URL)")
   .option(
     "--token <token>",
