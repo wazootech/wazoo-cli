@@ -39,7 +39,7 @@
   "dependencies": {
     "@wazootech/client": "^0.7.2",
     "cfonts": "^3.3.1",
-    "commander": "^14.0.3"
+    "commander": "^15.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
