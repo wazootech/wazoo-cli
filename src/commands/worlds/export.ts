@@ -10,11 +10,7 @@ export function registerExportCommand(worlds: Command, program: Command) {
   worlds
     .command("export <worldId>")
     .description("Export world graph quads/triples")
-    .option(
-      "--format <fmt>",
-      "Export format (default: application/json)",
-      "application/json",
-    )
+    .option("--format <fmt>", "Export format", "application/json")
     .option("-l, --limit <number>", "Limit maximum quads exported", "100")
     .action(
       async (worldId: string, cmdOpts: { format: string; limit: string }) => {

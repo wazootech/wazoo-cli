@@ -4,13 +4,21 @@
   "description": "Command-line interface for the Wazoo Platform",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wazootech/wazoo-cli.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "bin": {
     "wazoo": "./bin/wazoo.js"
   },
   "files": [
     "dist",
     "bin",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
