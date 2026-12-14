@@ -17,6 +17,16 @@ Or run it without installing:
 npx @wazootech/cli --help
 ```
 
+To run it from a clone instead, with [pnpm](https://pnpm.io/installation):
+
+```bash
+git clone https://github.com/wazootech/wazoo-cli.git
+cd wazoo-cli
+pnpm install
+pnpm run build
+node bin/wazoo.js --help
+```
+
 ## Quickstart
 
 ```bash
