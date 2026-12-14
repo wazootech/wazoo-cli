@@ -4,17 +4,18 @@ Official Command-Line Interface (`wazoo`) for the **Wazoo Platform** — Neuro-s
 
 ## Installation
 
-The CLI isn't published as a package yet, so don't install one with a similar name. Run it from this repository, with Node.js and [pnpm](https://pnpm.io/installation):
+Install it globally with npm (Node.js 22 or newer):
 
 ```bash
-git clone https://github.com/wazootech/wazoo-cli.git
-cd wazoo-cli
-pnpm install
-pnpm run build
-node bin/wazoo.js --help
+npm install -g @wazootech/cli
+wazoo --help
 ```
 
-The examples below write `wazoo` for `node bin/wazoo.js`. In Bash, `alias wazoo="node $PWD/bin/wazoo.js"` makes them work as written.
+Or run it without installing:
+
+```bash
+npx @wazootech/cli --help
+```
 
 ## Quickstart
 
