@@ -5,7 +5,7 @@ import {
   formatOutput,
   GlobalOptions,
 } from "../../client.js";
-import { readFile } from "node:fs/promises";
+import { readInputFile } from "../../input.js";
 
 const IMPORT_TYPES_BY_EXTENSION: Record<string, string> = {
   ".ttl": "text/turtle",
@@ -59,7 +59,7 @@ export function registerImportCommand(worlds: Command, program: Command) {
 
         let content = cmdOpts.data;
         if (!content && cmdOpts.file) {
-          content = await readFile(cmdOpts.file, "utf8");
+          content = await readInputFile(cmdOpts.file);
         }
 
         if (!content) {

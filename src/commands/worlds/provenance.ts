@@ -1,10 +1,11 @@
-import { Command, InvalidArgumentError } from "commander";
+import { Command } from "commander";
 import {
   errorMessage,
   fetchWorldsData,
   formatOutput,
   GlobalOptions,
 } from "../../client.js";
+import { parseLimit } from "../../input.js";
 
 interface ProvenanceRecord {
   subject: string;
@@ -17,14 +18,6 @@ interface ProvenanceRecord {
   writerName?: string;
   source?: string;
   replacesFactId?: string;
-}
-
-function parseLimit(value: string): number {
-  const limit = Number(value);
-  if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-    throw new InvalidArgumentError("Must be a whole number from 1 to 100.");
-  }
-  return limit;
 }
 
 function describeEvent(record: ProvenanceRecord): string {
