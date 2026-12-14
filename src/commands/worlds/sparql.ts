@@ -5,7 +5,7 @@ import {
   formatOutput,
   GlobalOptions,
 } from "../../client.js";
-import { readFile } from "node:fs/promises";
+import { readInputFile } from "../../input.js";
 
 export function registerSparqlCommand(worlds: Command, program: Command) {
   worlds
@@ -19,7 +19,7 @@ export function registerSparqlCommand(worlds: Command, program: Command) {
 
         let sparqlQuery = cmdOpts.query;
         if (!sparqlQuery && cmdOpts.file) {
-          sparqlQuery = await readFile(cmdOpts.file, "utf8");
+          sparqlQuery = await readInputFile(cmdOpts.file);
         }
 
         if (!sparqlQuery) {

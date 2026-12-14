@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import { errorMessage, fetchWorldsData, GlobalOptions } from "../../client.js";
+import { parseLimit } from "../../input.js";
 import { isQuadFilter } from "./quad-filter.js";
 import { formatSearchOutput } from "./search-output.js";
 
@@ -13,7 +14,8 @@ export function registerSearchCommand(worlds: Command, program: Command) {
     .option(
       "-l, --limit <number>",
       "Limit maximum results returned (1–100)",
-      "5",
+      parseLimit,
+      5,
     )
     .option(
       "-m, --min-score <number>",
@@ -28,7 +30,7 @@ export function registerSearchCommand(worlds: Command, program: Command) {
         worldId: string,
         cmdOpts: {
           query: string;
-          limit: string;
+          limit: number;
           minScore?: string;
           filter?: string;
         },
@@ -68,7 +70,7 @@ export function registerSearchCommand(worlds: Command, program: Command) {
             "POST",
             {
               query: cmdOpts.query,
-              limit: parseInt(cmdOpts.limit, 10),
+              limit: cmdOpts.limit,
               ...(minScore !== undefined && { minScore }),
               ...(filter !== undefined && { filter }),
             },

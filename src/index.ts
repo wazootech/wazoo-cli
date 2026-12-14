@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { Command } from "commander";
 import { renderBanner } from "./banner.js";
+import { errorMessage } from "./client.js";
 import { registerHealthCommand } from "./commands/health.js";
 import { registerWorldsCommand } from "./commands/worlds.js";
 import { registerTokensCommand } from "./commands/tokens.js";
@@ -31,16 +32,18 @@ registerWorldsCommand(program);
 registerTokensCommand(program);
 registerUsageCommand(program);
 
-const isJson = process.argv.includes("--json");
-const isSubcommand =
-  process.argv.length > 2 &&
-  !process.argv.slice(2).every((arg) => arg.startsWith("-"));
+// The banner is for people reading top-level help in a terminal only, so
+// --version, unknown flags, and piped output stay plain.
+const args = process.argv.slice(2);
+const isTopLevelHelp =
+  args.length === 0 ||
+  (args.length === 1 && (args[0] === "--help" || args[0] === "-h"));
 
-if (!isJson && !isSubcommand) {
+if (process.stdout.isTTY && isTopLevelHelp) {
   renderBanner();
 }
 
 program.parseAsync(process.argv).catch((err) => {
-  console.error("CLI error:", err);
+  console.error("Error:", errorMessage(err));
   process.exit(1);
 });
