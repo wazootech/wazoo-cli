@@ -186,7 +186,7 @@ importers:
   .:
     dependencies:
       '@wazootech/client':
-        specifier: ^0.7.2
+        specifier: ^0.7.4
         version: 0.7.4
       cfonts:
         specifier: ^3.3.1
