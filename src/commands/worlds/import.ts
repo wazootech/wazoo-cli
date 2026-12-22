@@ -84,7 +84,7 @@ export function registerImportCommand(worlds: Command, program: Command) {
             `Failed to import data into '${worldId}':`,
             errorMessage(err),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );

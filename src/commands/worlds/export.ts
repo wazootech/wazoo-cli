@@ -33,7 +33,7 @@ export function registerExportCommand(worlds: Command, program: Command) {
             `Failed to export world '${worldId}':`,
             errorMessage(err),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );

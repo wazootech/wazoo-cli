@@ -55,7 +55,7 @@ export function registerUpdateCommand(worlds: Command, program: Command) {
             `Failed to update world '${worldId}':`,
             errorMessage(err),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );

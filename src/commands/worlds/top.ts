@@ -62,7 +62,7 @@ export function registerTopCommand(worlds: Command, program: Command) {
             "Failed to list worlds:",
             printable(String(errorMessage(err))),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );
