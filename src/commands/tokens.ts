@@ -25,7 +25,7 @@ export function registerTokensCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to list tokens:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 
@@ -44,7 +44,7 @@ export function registerTokensCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to create token:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 }

@@ -21,7 +21,7 @@ export function registerHealthCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Health check failed:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 }

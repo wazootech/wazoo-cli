@@ -42,7 +42,7 @@ export function registerSparqlCommand(worlds: Command, program: Command) {
             `Failed to execute SPARQL query on '${worldId}':`,
             errorMessage(err),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );

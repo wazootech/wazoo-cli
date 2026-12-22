@@ -75,7 +75,7 @@ export function registerProvenanceCommand(worlds: Command, program: Command) {
             `Failed to read provenance of '${worldId}':`,
             errorMessage(err),
           );
-          process.exit(1);
+          process.exitCode = 1;
         }
       },
     );

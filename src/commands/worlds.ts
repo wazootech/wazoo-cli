@@ -34,7 +34,7 @@ export function registerWorldsCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to list worlds:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 
@@ -50,7 +50,7 @@ export function registerWorldsCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error(`Failed to get world '${worldId}':`, errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 
@@ -71,7 +71,7 @@ export function registerWorldsCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to create world:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 

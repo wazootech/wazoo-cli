@@ -45,5 +45,7 @@ if (process.stdout.isTTY && isTopLevelHelp) {
 
 program.parseAsync(process.argv).catch((err) => {
   console.error("Error:", errorMessage(err));
-  process.exit(1);
+  // Not process.exit: on Windows it can crash Node.js while a request's
+  // connection is still closing.
+  process.exitCode = 1;
 });

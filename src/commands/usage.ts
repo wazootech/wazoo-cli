@@ -21,7 +21,7 @@ export function registerUsageCommand(program: Command) {
         formatOutput(apiData(response), opts.json);
       } catch (err) {
         console.error("Failed to fetch usage:", errorMessage(err));
-        process.exit(1);
+        process.exitCode = 1;
       }
     });
 }
