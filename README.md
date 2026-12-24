@@ -60,6 +60,20 @@ wazoo worlds update "$WORLD_ID" --shacl off --token "$WORLD_TOKEN"  # store writ
 wazoo usage "$WORLD_ID" --json
 ```
 
+## Export a world
+
+`wazoo worlds export` prints every fact stated in a world, or fails with exit code 1.
+
+```bash
+wazoo worlds export "$WORLD_ID" --format nquads --token "$WORLD_TOKEN" > backup.nq
+wazoo worlds export "$WORLD_ID" --format turtle --limit 10 --token "$WORLD_TOKEN"
+```
+
+- **Formats:** `json` (the default), `nquads`, `ntriples`, `turtle`, `trig`, `jsonld` and `text`, or a content type such as `text/turtle`.
+- **For a backup, use `nquads`.** `json` leaves out datatypes and languages, `ntriples` can't hold named graphs, and `text` holds only facts with `http://schema.org/text`.
+- **`--limit`** exports at most that many facts. A note on standard error says when it left facts out.
+- Facts that the world inferred are not exported.
+
 ## Watch your worlds
 
 `wazoo worlds top` shows all your worlds in a table that refreshes until you press `q` or Ctrl+C. It only reads.
