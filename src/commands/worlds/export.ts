@@ -41,7 +41,7 @@ function printNotes(
   }
   if (format === "text/plain") {
     console.error(
-      "Note: the text format holds only facts with http://schema.org/text. Use another format, such as nquads, to get all facts.",
+      "Note: the text format holds only facts with http://schema.org/text or https://schema.org/text. Use another format, such as nquads, to get all facts.",
     );
   }
 }
@@ -65,7 +65,7 @@ export function registerExportCommand(worlds: Command, program: Command) {
     )
     .addHelpText(
       "after",
-      `\nFormats:\n${FORMAT_HELP}\n\nFor a backup, use nquads: json leaves out datatypes and languages, ntriples can't\nhold named graphs, and text holds only facts with http://schema.org/text.`,
+      `\nFormats:\n${FORMAT_HELP}\n\nFor a backup, use nquads: json leaves out datatypes and languages, ntriples can't\nhold named graphs, and text holds only facts with http://schema.org/text\nor https://schema.org/text.`,
     )
     .action(
       async (
