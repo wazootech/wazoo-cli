@@ -52,7 +52,7 @@ wazoo worlds import "$WORLD_ID" --file cars.ttl --source crm-sync --token "$WORL
 wazoo worlds provenance "$WORLD_ID" --subject urn:car --token "$WORLD_TOKEN"
 
 # Keep SHACL shapes in the world, and writes that break them are refused.
-# The shapes go in the graph https://wazoo.dev/ns/worlds#shapes, here from a TriG file.
+# The shapes go in the graph https://schema.wazoo.dev/ShapesGraph, here from a TriG file.
 wazoo worlds import "$WORLD_ID" --file shapes.trig --token "$WORLD_TOKEN"
 wazoo worlds update "$WORLD_ID" --shacl off --token "$WORLD_TOKEN"  # store writes unchecked
 
