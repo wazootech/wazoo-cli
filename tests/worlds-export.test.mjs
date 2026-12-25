@@ -94,7 +94,7 @@ test("--limit prints no note when nothing was left out", async () => {
 
 test("the text format says that it holds only text facts", async () => {
   const { stderr } = await run("--format", "text");
-  assert.match(stderr, /^Note: the text format holds only facts with /);
+  assert.match(stderr, /only facts with http:\/\/schema\.org\/text or https:\/\/schema\.org\/text\./);
 });
 
 test("--json prints other formats as one JSON string", async () => {

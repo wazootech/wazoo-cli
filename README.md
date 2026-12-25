@@ -70,7 +70,7 @@ wazoo worlds export "$WORLD_ID" --format turtle --limit 10 --token "$WORLD_TOKEN
 ```
 
 - **Formats:** `json` (the default), `nquads`, `ntriples`, `turtle`, `trig`, `jsonld` and `text`, or a content type such as `text/turtle`.
-- **For a backup, use `nquads`.** `json` leaves out datatypes and languages, `ntriples` can't hold named graphs, and `text` holds only facts with `http://schema.org/text`.
+- **For a backup, use `nquads`.** `json` leaves out datatypes and languages, `ntriples` can't hold named graphs, and `text` holds only facts with `http://schema.org/text` or `https://schema.org/text`.
 - **`--limit`** exports at most that many facts. A note on standard error says when it left facts out.
 - Facts that the world inferred are not exported.
 
