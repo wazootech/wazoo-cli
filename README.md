@@ -2,6 +2,13 @@
 
 Official Command-Line Interface (`wazoo`) for the **Wazoo Platform** — Neuro-symbolic infrastructure for AI agents.
 
+## When to use it
+
+Use `wazoo` to manage worlds and tokens, and to read or write their data from a terminal, a script, or a coding agent that can run shell commands. For other cases:
+
+- **TypeScript code:** [`@wazootech/client`](https://www.npmjs.com/package/@wazootech/client) manages worlds and tokens, and [`@wazootech/worlds-client`](https://www.npmjs.com/package/@wazootech/worlds-client) works with a world's data.
+- **Agents that support MCP and only need to read:** the [Wazoo MCP server](https://docs.wazoo.dev/integrations/agents-skills-mcp#use-the-mcp-server).
+
 ## Installation
 
 Install it globally with npm (Node.js 22 or newer):
