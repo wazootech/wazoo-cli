@@ -9,5 +9,13 @@
   "lockFileMaintenance": {
     "enabled": true
   },
-  "minimumReleaseAge": "3 days"
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The install check runs on the oldest Node.js the README and engines promise (22). Raise it by hand when that floor moves.",
+      "matchFileNames": [".github/workflows/install-check.yml"],
+      "matchDepNames": ["node"],
+      "enabled": false
+    }
+  ]
 }
